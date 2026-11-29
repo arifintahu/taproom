@@ -3,8 +3,9 @@
 # A bot opens an empty table; as soon as a visitor seals a pick there, two bot regulars sit down
 # with random picks, reveal them when the hourglass turns, settle the round when the reveal window
 # closes, and claim what they won. A table nobody joined is settled empty, which frees its slot.
-# A new table opens whenever no table is still taking seats. An idle table costs only its open
-# and settle (about 0.1 GNOT); the bots pay for seats only when someone is playing.
+# A new table opens whenever no table is still taking seats. An idle table costs its open and
+# settle: about 0.6 GNOT on Onyx, mostly the storage deposit for the new round, so longer sealing
+# windows mean fewer tables and lower cost. The bots pay for seats only when someone is playing.
 #
 # Usage: testnet-keeper.sh <funder key> [hours] [commitSecs] [revealSecs] [bot1 bot2]
 #   defaults: 12 hours (fractions allowed), 1800 + 1800 seconds (the Standard preset), bots p2 p3
@@ -42,7 +43,10 @@ round_info() {
   qv "RoundJSON($1)" | python3 -c '
 import json, sys
 s = sys.stdin.read().strip()
-r = json.loads(json.loads(s[1:s.rindex(" string)")]))
+try:
+    r = json.loads(json.loads(s[1:s.rindex(" string)")]))
+except ValueError:  # the node did not answer (RPC hiccup): skip this table until the next pass
+    sys.exit(0)
 bots = sys.argv[1].split()
 seats = [e["addr"] for e in r["entries"]]
 won = ",".join(w[-6:] for w in r["winners"]) or "-"
@@ -52,7 +56,10 @@ revealed() { # <round> <address>
   qv "RoundJSON($1)" | python3 -c '
 import json, sys
 s = sys.stdin.read().strip()
-r = json.loads(json.loads(s[1:s.rindex(" string)")]))
+try:
+    r = json.loads(json.loads(s[1:s.rindex(" string)")]))
+except ValueError:  # the node did not answer (RPC hiccup): skip this table until the next pass
+    sys.exit(0)
 print(any(e["addr"] == sys.argv[1] and e["revealed"] for e in r["entries"]))' "$2"
 }
 call() { # <key> <func> <gas wanted> <send or ""> [args...]; logs the result
@@ -63,7 +70,7 @@ call() { # <key> <func> <gas wanted> <send or ""> [args...]; logs the result
   if echo "$out" | grep -q '^OK!'; then
     log "$fn $* by $key: block $(echo "$out" | sed -n 's/^HEIGHT: *//p') tx $(echo "$out" | sed -n 's/^TX HASH: *//p')"
   else
-    log "FAILED $fn $* by $key: $(echo "$out" | grep -E 'Data:|panic|Error' | head -1)"; return 1
+    log "FAILED $fn $* by $key: $( { echo "$out" | grep -m1 'Data:'; echo "$out" | grep -m1 -E 'panic|Error'; } | head -1)"; return 1
   fi
 }
 topup() {
@@ -79,6 +86,7 @@ topup() {
 
 open_table() {
   local creator=${BOTS[$(( RANDOM % 2 ))]}
+  topup   # opening a table pays gas and a storage deposit too
   call "$creator" NewRound 20000000 "" "$COMMIT" "$REVEAL" 0 || return
   local id=$(( $(qv 'RoundCount()' | sed -n 's/(\([0-9]*\) int)/\1/p') - 1 ))
   echo "$id" >> "$TABLES"; log "table $id open and empty: $(( COMMIT / 60 )) + $(( REVEAL / 60 )) min"
