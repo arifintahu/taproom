@@ -1,9 +1,9 @@
 // Room scene layout in logical pixels (560 x 200). The view multiplies by k.
 
-import { MAX_PLAYERS, PRESETS, SKINS, type Look } from './constants'
+import { MAX_PLAYERS, SKINS, type Look } from './constants'
 import { dur } from './format'
 import { phaseOf, streakState } from './rules'
-import { connected, myEntry, presetOfRound, type Snapshot } from './selectors'
+import { connected, myEntry, windowLabel, type Snapshot } from './selectors'
 import type { Phase, Round } from './types'
 
 export const ROOM_W = 560
@@ -59,14 +59,14 @@ export function tableSlots(s: Snapshot, selectedId: number | null): TableSlot[] 
       tx, roundId: r.id, skinKey: SKINS[r.skin]?.key ?? 'oak', gnomes,
       hourglass: ph === 'commit' ? 'full' : ph === 'reveal' ? 'half' : null,
       coins: J.length === 0 ? null : J.length <= 2 ? 's' : J.length <= 5 ? 'm' : 'l',
-      label: `${mine ? 'Your seat · ' : ''}${PRESETS[presetOfRound(r)].label} · ${J.length}/${MAX_PLAYERS} · ${left}`,
+      label: `${mine ? 'Your seat · ' : ''}${windowLabel(r)} · ${J.length}/${MAX_PLAYERS} · ${left}`,
       labelColor: mine ? 'var(--ok)' : ph === 'commit' ? 'var(--amber)' : 'var(--ink)',
     }
   })
 }
 
 export function roundTag(s: Snapshot, r: Round): string {
-  return `${PRESETS[presetOfRound(r)].label} table · ${r.entries.length} of ${MAX_PLAYERS} · ${PHASE_WORD[phaseOf(r, s.now)]}`
+  return `${windowLabel(r)} table · ${r.entries.length} of ${MAX_PLAYERS} · ${PHASE_WORD[phaseOf(r, s.now)]}`
 }
 
 export function hotspots(s: Snapshot, selectedId: number | null): Hotspot[] {

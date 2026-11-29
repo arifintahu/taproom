@@ -1,9 +1,9 @@
 // Table close-up (logical 320 x 150) and the round panels beside it.
 
-import { ENTRY_FEE, MAX_PLAYERS, PRESETS, SKINS } from './constants'
+import { ENTRY_FEE, MAX_PLAYERS, SKINS } from './constants'
 import { dur, fmtG, fmtN, shortAddr } from './format'
 import { avgOf, breakdown, phaseOf, pointsFor, targetOf } from './rules'
-import { connected, presetOfRound, type Snapshot } from './selectors'
+import { connected, windowLabel, type Snapshot } from './selectors'
 import type { Phase, Round } from './types'
 
 export const CU_W = 320
@@ -226,7 +226,7 @@ export function roundView(s: Snapshot, r: Round): RoundView {
 
   return {
     phase: ph,
-    title: `${PRESETS[presetOfRound(r)].label} table · ${SKINS[r.skin]?.name ?? 'Oak table'}`,
+    title: `${windowLabel(r)} table · ${SKINS[r.skin]?.name ?? 'Oak table'}`,
     seatsText: `${r.entries.length} of ${MAX_PLAYERS} seats`,
     bestWithThree: r.entries.length < 3 && ph !== 'done',
     twoWarn,

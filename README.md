@@ -205,6 +205,7 @@ Public testnet (Onyx by default; `RPC` and `CHAIN` override it):
 bash realm/scripts/testnet-deploy.sh <gnokey key> simulate    # free dry run of all four packages
 bash realm/scripts/testnet-deploy.sh <gnokey key> broadcast   # deploys commitreveal and avatar, then the realms
 bash realm/scripts/testnet-round.sh <gnokey key>              # funds four test keys and plays one seeded round
+bash realm/scripts/testnet-keeper.sh <gnokey key> [hours]     # keeps a table open; two bots join when a visitor does, so one person can play a round of three
 ```
 
 The script refuses to run if the node reports a different chain than `CHAIN`. Onyx parks every new package until its package approver enables it, usually about an hour after the approver's checks pass (this deploy took about two days while the queue was slow); a realm is checked only once the packages it imports are enabled. The storage deposit is taken at enable time, capped by the `max_deposit` the script sets. Look a package up at [gpas.onyx.testnets.gno.land](https://gpas.onyx.testnets.gno.land).
