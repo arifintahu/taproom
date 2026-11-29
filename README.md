@@ -237,6 +237,28 @@ Live on the Onyx testnet (`onyx-1`): deployed on 2026-11-25 and enabled by the n
 | [`gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v1`](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v1) | 1,446,450 | `3npd4pYmk/2hidwXHAMr74onvHlm/SEvFXDOyCG6Gcc=` |
 | [`gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2`](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2) | 1,469,478 | `qdySvpRaYfjv+K1TqspwDVy9h/dGfPWXQP1guDahHpM=` |
 
+### A seeded round on taproom/v2
+
+[Round 0](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2:round/0) on `taproom/v2` was played on 2026-11-29 by four throwaway keys with `realm/scripts/testnet-round.sh`: picks 10, 50 and 20 revealed, the fourth seat forfeited, target 17.78, so pick 20 won 3.98 GNOT (pot 4 GNOT, fee 0.02).
+
+| Step | Key | Block | Transaction |
+|---|---|---|---|
+| Open a table (3 + 3 min) | p2 | 1,494,220 | `bZI3IkA2X0HJgdnf6eXHTxnXmjGoP4xGUiXfMjDnb/M=` |
+| Join (sealed) | p2 | 1,494,221 | `hxVxeHT/t6TK/zcBiMgAGScAkafu19Wki7Hyj1mpqi8=` |
+| Join (sealed) | p3 | 1,494,222 | `dnYopzSq2Ih6GjYGjKZOsTuUI3HIxTplY582n2C0i9E=` |
+| Join (sealed) | p4 | 1,494,223 | `DsSCwdt3YlnulkAnCcfAv0j/yro2sOQq9CS/EO2sYVk=` |
+| Join (sealed) | p5 | 1,494,225 | `u3yXPlshv5r9RGtsNL7bZ/NhKrERemnMrqa4jfksiCo=` |
+| Reveal 10 | p2 | 1,494,274 | `dIhmiw69uVT4rIsodN7Hujbu79SHxVMuUWUZ4Y0KJIg=` |
+| Reveal 50 | p3 | 1,494,275 | `lEVAZHQFXFaq7dql7oziAnaaNpeCj7x/QArPJgTQ2Dw=` |
+| Reveal 20 | p4 | 1,494,276 | `j4lpWbMdkf51K83DTZaZDrGvLYxOk7PtNllolS6gAk4=` |
+| Settle (p5 forfeits; anyone may settle) | p3 | 1,494,328 | `gOfthwvnSkfyrDQyZ+61L1aE5vQ/8DfqFOoOxBYSbRw=` |
+| Claim 3.98 GNOT | p4 | 1,494,330 | `icNMJ/H/nLJmtleZ/3+NLhzOjZWRYQKyIB+q24RLXN8=` |
+
+```bash
+node tools/verify/verify-round.mjs --all --rpc https://rpc.onyx.testnets.gno.land:443
+# round 0: completed, target 17.78, pot 4 GNOT, fee 0.02 GNOT ... OK: matches the rules
+```
+
 ### A seeded round on taproom/v1
 
 [Round 0](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v1:round/0) on `taproom/v1` was played on 2026-11-27 by the same four throwaway keys and script: picks 10, 50 and 20 revealed, the fourth seat forfeited, target 17.78, so pick 20 won 3.98 GNOT (pot 4 GNOT, fee 0.02).
@@ -255,7 +277,7 @@ Live on the Onyx testnet (`onyx-1`): deployed on 2026-11-25 and enabled by the n
 | Claim 3.98 GNOT | p4 | 1,448,055 | `0+wQcnKuRiWbN/Ctqd4Ge58fdPh2v0GnRRUpe3aYyjs=` |
 
 ```bash
-node tools/verify/verify-round.mjs --all --rpc https://rpc.onyx.testnets.gno.land:443
+node tools/verify/verify-round.mjs --all --rpc https://rpc.onyx.testnets.gno.land:443 --realm gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v1
 # round 0: completed, target 17.78, pot 4 GNOT, fee 0.02 GNOT ... OK: matches the rules
 ```
 
