@@ -30,6 +30,18 @@ describe('close-up', () => {
     expect(potX(s, r)).toBe(146)
   })
 
+  it('table label: a preset name only when both windows match it, else Custom', async () => {
+    const { session } = await loadScenario('s2')
+    const s = session.snap
+    const r = s.rounds[0]
+    expect(roundView(s, r).title).toBe('Quick table · Oak table')
+    const at = (commit: number, reveal: number) => ({ ...r, commitEnd: r.start + commit, revealEnd: r.start + commit + reveal })
+    expect(roundView(s, at(1800, 1800)).title).toBe('Standard table · Oak table')
+    expect(roundView(s, at(43_200, 43_200)).title).toBe('Daily table · Oak table')
+    expect(roundView(s, at(900, 900)).title).toBe('Custom table · Oak table') // a script's 15 + 15 minutes
+    expect(roundView(s, at(120, 300)).title).toBe('Custom table · Oak table')
+  })
+
   it('two-seat warning: shown while a table could end with two picks, not from the third seat on', async () => {
     const { session } = await loadScenario('s2')
     session.openRound(0)

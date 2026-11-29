@@ -3,7 +3,7 @@
 
 import {
   ENTRY_FEE, FREEZE_COST, ITEM, MAX_FREEZES, MAX_OPEN_ROUNDS, MAX_PLAYERS, PRESETS, RARITY,
-  SKINS, presetOf, type ItemCode, type PresetId,
+  PRESET_IDS, SKINS, type ItemCode, type PresetId,
 } from './constants'
 import { breakdown, phaseOf, spendable } from './rules'
 import { fmtG } from './format'
@@ -32,7 +32,12 @@ export const meAddr = (s: Snapshot) => s.wallet.address
 export const myEntry = (s: Snapshot, r: Round | null | undefined) =>
   r && connected(s) ? r.entries.find((e) => e.addr === s.wallet.address) ?? null : null
 export const isOwner = (s: Snapshot) => connected(s) && s.wallet.address === s.feeRecipient
-export const presetOfRound = (r: Round): PresetId => presetOf(r.commitEnd - r.start)
+/** A preset's label when the round's windows match it exactly, else "Custom" (scripts can open any windows). */
+export function windowLabel(r: Round): string {
+  const commit = r.commitEnd - r.start
+  const reveal = r.revealEnd - r.commitEnd
+  return PRESET_IDS.map((id) => PRESETS[id]).find((p) => p.commitSecs === commit && p.revealSecs === reveal)?.label ?? 'Custom'
+}
 
 export function realmBlock(s: Snapshot): string {
   if (!connected(s)) return 'Connect your wallet first.'

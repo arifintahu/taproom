@@ -38,13 +38,6 @@ export const PRESETS: Record<PresetId, Preset> = {
 }
 export const PRESET_IDS: PresetId[] = ['quick', 'standard', 'daily']
 
-/** Preset of a round from its window lengths (the realm stores only the end times). */
-export function presetOf(commitSecs: number): PresetId {
-  if (commitSecs >= PRESETS.daily.commitSecs) return 'daily'
-  if (commitSecs >= PRESETS.standard.commitSecs) return 'standard'
-  return 'quick'
-}
-
 /** Board skins: index = realm skin ID (Oak 0, Moonlit 1, Gold-trim 2). */
 export type SkinKey = 'oak' | 'moon' | 'gold'
 export interface Skin {

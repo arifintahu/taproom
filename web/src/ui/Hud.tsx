@@ -2,7 +2,7 @@ import { fmtG, human, humanLong } from '../game/format'
 import { spendable, streakState } from '../game/rules'
 import { connected } from '../game/selectors'
 import { useSession } from '../state/useSession'
-import { HOSTED_REAL } from '../state/welcome'
+import { practiceMode } from '../state/welcome'
 
 /** Status bar: title, coin pouch, network, streak flame, points, New table, Settings, How to play. */
 export function Hud() {
@@ -12,7 +12,8 @@ export function Hud() {
   const p = snap.player
   const st = p ? streakState(p, snap.now) : null
   const netBad = !snap.rpcOk || (on && w.network !== snap.network)
-  const netLabel = !snap.rpcOk ? `${snap.networkLabel} · offline` : on && w.network !== snap.network ? `Wrong network: ${w.network}` : snap.networkLabel
+  const practice = practiceMode(!!session.mock)
+  const netLabel = practice ? 'Practice' : !snap.rpcOk ? `${snap.networkLabel} · offline` : on && w.network !== snap.network ? `Wrong network: ${w.network}` : snap.networkLabel
   const sp = p ? spendable(p) : 0
   const flameGrow = ui.anim.flame && ui.wall - ui.anim.flame < 1600 ? ' a-grow' : ''
 
@@ -53,7 +54,7 @@ export function Hud() {
 export function Banners() {
   const [{ snap }, session] = useSession()
   const wrongNet = connected(snap) && snap.rpcOk && snap.wallet.network !== snap.network
-  const practice = HOSTED_REAL && !!session.mock && !new URLSearchParams(location.search).has('dev')
+  const practice = practiceMode(!!session.mock)
   return (
     <>
       {practice && (

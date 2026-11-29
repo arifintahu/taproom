@@ -1,11 +1,11 @@
 // Derived values for the windows: My Regular, Hearth, Shop, Hall, New table.
 
 import {
-  ENTRY_FEE, ITEM, ITEMS, LINES, PRESETS, RANKS, RARITY, SKINS, SLOTS, type ItemCode, type Look, type Rarity, type Slot,
+  ENTRY_FEE, ITEM, ITEMS, LINES, RANKS, RARITY, SKINS, SLOTS, type ItemCode, type Look, type Rarity, type Slot,
 } from './constants'
 import { fmtG, humanLong, shortAddr } from './format'
 import { bonusOf, pointsFor, rankOf, spendable, streakState, styleScore } from './rules'
-import { buyBlock, connected, createBlock, freezeBlock, isOwner, presetOfRound, realmBlock, type Snapshot } from './selectors'
+import { buyBlock, connected, createBlock, freezeBlock, isOwner, windowLabel, realmBlock, type Snapshot } from './selectors'
 import type { HallEntry } from './types'
 
 export const RARITY_COLOR: Record<Rarity, string> = {
@@ -56,7 +56,7 @@ export function history(s: Snapshot, limit = 6): HistoryRow[] {
       const coins = res.cancelled ? '±0' : delta > 0 ? `+${fmtG(delta)}` : `−${fmtG(-delta)}`
       return {
         roundId: r.id,
-        label: `${PRESETS[presetOfRound(r)].label} table · pick ${e.pick ?? 'sealed'}`,
+        label: `${windowLabel(r)} table · pick ${e.pick ?? 'sealed'}`,
         outcome,
         coins: `${coins} GNOT`,
         points: `+${pointsFor(res, me, e.revealed, e.bonus)} pts`,
