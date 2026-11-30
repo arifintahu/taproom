@@ -92,6 +92,7 @@ taproom/
 ```
 
 - **Realm:** `gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2` (earlier versions `taproom/v0` and `taproom/v1` stay live with the rounds logged under Status; [SECURITY.md](SECURITY.md) lists what each version fixed). Each round runs its sealed picks on `commitreveal`; the realm adds integer settle maths (`|3 * n * pick - 2 * sum|`), pull payments with effects before transfers, and a fee recipient that can only withdraw accrued fees. Read views return JSON for the web app.
+  A call-by-call reference (constants, every write and read, settle maths, invariants) is in [docs/CONTRACT.md](docs/CONTRACT.md).
 - **Web app:** one `ChainClient` interface with two implementations. `MockChain` mirrors the realm in memory for the demo and the tests. `GnoChain` reads with `vm/qeval` and signs through Adena, or through a throwaway key on a local chain.
 - **Time:** the realm uses block time. Gno has no scheduled execution, so streaks are evaluated lazily and anyone can settle.
 

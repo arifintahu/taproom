@@ -2,12 +2,14 @@
 
 Taproom is a Gno.land hackathon entry (Gnome Tavern Hackathon): a pixel-art tavern where players play the 2/3 Game for a pot. This file covers the code in this repo. Gameplay and setup are in [README.md](README.md).
 
-The rules and numbers live in the code: `web/src/game/constants.ts` and `rules.ts` for the client, `realm/taproom/taproom.gno` for the chain. Keep design notes, specs and plans out of this repo.
+The rules and numbers live in the code: `web/src/game/constants.ts` and `rules.ts` for the client, `realm/taproom/taproom.gno` for the chain. Keep design notes, specs and plans out of this repo; `docs/CONTRACT.md` is the one reference page for what the realm does, and it must change with the realm's calls, constants or settle rules.
 
 ## Layout
 
 | Path | What |
 |---|---|
+| `docs/CONTRACT.md` | Call-by-call reference of the realm: constants, round steps, every write and read, settle maths, points and streaks, invariants, the packages it uses |
+| `.github/workflows/ci.yml` | GitHub Actions: web lint, unit tests and build; Playwright browser tests; the settle checker's tests. Gno tests are not run there (they need the Gno toolchain: `realm/scripts/test.sh`) |
 | `realm/` | A `gnowork.toml` workspace, so packages here import each other in tests |
 | `realm/commitreveal/` | Gno package `gno.land/p/<owner>/commitreveal/v0`: commit-reveal sessions (windows, commits, reveals, who did not reveal). No coins, no global state. `example_test.gno` is the README sample |
 | `realm/avatar/` | Gno package `gno.land/p/<owner>/avatar/v0`: `Render(addr, equipped [4]int)` SVG, `DataURI`, `Combo`, `ValidItem`. `layers.gno` is generated: run `python tools/pixelart/export_gno.py web/public/pixel realm/avatar/layers.gno` after any change to the layer art |
