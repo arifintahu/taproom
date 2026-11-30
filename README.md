@@ -238,6 +238,27 @@ Live on the Onyx testnet (`onyx-1`): deployed on 2026-11-25 and enabled by the n
 | [`gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v1`](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v1) | 1,446,450 | `3npd4pYmk/2hidwXHAMr74onvHlm/SEvFXDOyCG6Gcc=` |
 | [`gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2`](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2) | 1,469,478 | `qdySvpRaYfjv+K1TqspwDVy9h/dGfPWXQP1guDahHpM=` |
 
+### A round played with Adena on taproom/v2
+
+[Round 3](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2:round/3) on `taproom/v2` was played on 2026-11-30 from the web app with the Adena wallet, against the two bot seats of `realm/scripts/testnet-keeper.sh`, which sits them down once a visitor has sealed a pick. The visitor sealed 55 and the bots 19 and 60; the target was 29.78, so pick 19 won 2.985 GNOT (pot 3 GNOT, fee 0.015). The visitor revealed and settled from the app; the bot claimed.
+
+| Step | Key | Block | Transaction |
+|---|---|---|---|
+| Open a table (15 + 15 min) | p2 (keeper) | 1,512,134 | `PXwbSmokvyAVPIUFXNRNLvalUJBMFQ7+jkkNRrqNcDU=` |
+| Join (sealed 55) | Adena wallet | 1,512,190 | `l3m41y8LOLwkAtu4Wh0Ry3S8ZpRKgEB6Q/5wLCNPu1k=` |
+| Join (sealed) | p2 (keeper) | 1,512,200 | `UqeGHZCUN8xX+7DfLJbF+gbL3cpqSibtxCyZHGqiLqI=` |
+| Join (sealed) | p3 (keeper) | 1,512,201 | `Rh2MtNDnHMLPgX78jJULvQV3hyVKEnNMQtXSRrrj/y0=` |
+| Reveal 19 | p2 (keeper) | 1,512,396 | `5nLQAWFFn18W5Pglvrg2fNqb03q7//aTEOkh3VDSm0E=` |
+| Reveal 60 | p3 (keeper) | 1,512,397 | `sauUmiXFWZhcoIytky7DLmKv09oMuEsfwOHLoFS6s7E=` |
+| Reveal 55 | Adena wallet | 1,512,593 | `+tn30K7yePQSD3UUqDrudog5KCtCmJbsP0YYBSdLOXI=` |
+| Settle (anyone may settle) | Adena wallet | 1,512,643 | `Y0RXzYf784R/tuRxZK1hr55BAUIVnegFgRAgp4lHy3o=` |
+| Claim 2.985 GNOT | p2 (keeper) | 1,512,647 | `lhyyqAlvm/eyfYqAr8SCZKPjkbe4SqLMhrCITrjd1RI=` |
+
+```bash
+node tools/verify/verify-round.mjs 3 --rpc https://rpc.onyx.testnets.gno.land:443
+# round 3: completed, target 29.78, pot 3 GNOT, fee 0.015 GNOT ... OK: matches the rules
+```
+
 ### A seeded round on taproom/v2
 
 [Round 0](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2:round/0) on `taproom/v2` was played on 2026-11-29 by four throwaway keys with `realm/scripts/testnet-round.sh`: picks 10, 50 and 20 revealed, the fourth seat forfeited, target 17.78, so pick 20 won 3.98 GNOT (pot 4 GNOT, fee 0.02).
