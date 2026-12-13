@@ -188,6 +188,7 @@ pnpm dev                  # http://localhost:5173, runs on MockChain
 - `?chain=local` plays on a local gnodev chain with a throwaway key kept in the browser; it signs only on `127.0.0.1`.
 - `?chain=local&signer=adena` plays on the local chain with the Adena wallet (Adena's built-in "Local" network).
 - `?chain=onyx` plays on the Onyx testnet with the Adena wallet. Get test GNOT from the [Onyx faucet](https://faucet.gno.land).
+- `?chain=mainnet` plays on Gno.land mainnet (`gnoland-1`) with the Adena wallet. Stakes there are real GNOT, and the app says so in a banner and on the welcome sheet.
 
 Deploying the web app: `vercel.json` at the repo root builds `web/` with pnpm and serves `web/dist`, so a Vercel project connected to this GitHub repo needs no other settings; it pins pnpm 9.15.9 because the lockfile lives in `web/`, where Vercel cannot detect its version. The live site, [taproom.arifintahu.com](https://taproom.arifintahu.com), deploys from `main` this way. Commits that change nothing under `web/` (or `vercel.json`) skip the build. The build sets `VITE_DEFAULT_CHAIN=onyx`, so the deployed site plays on Onyx unless the URL names another chain (`?chain=mock`, or `?dev` for the demo toolbar); a local `pnpm dev` stays on MockChain.
 

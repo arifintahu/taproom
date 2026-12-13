@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { RoundView } from '../game/closeup'
+import { isMainnet } from '../game/network'
 import { joinBlock, realmBlock } from '../game/selectors'
 import { pickOk } from '../game/rules'
 import type { Round } from '../game/types'
@@ -82,7 +83,9 @@ export function YourMove({ round: r, v }: { round: Round; v: RoundView }) {
           {jb && <p className="bad">{jb}</p>}
           {v.phase === 'commit' && snap.wallet.connected && snap.wallet.balance < 1_000_000 && (
             <div className="row-wrap">
-              <a href="https://faucet.gno.land" target="_blank" rel="noreferrer">Get test GNOT at faucet.gno.land</a>
+              {isMainnet(snap.network)
+                ? <p className="mu">A seat costs 1 GNOT of real money, plus a small network fee. Fund your Adena account first.</p>
+                : <a href="https://faucet.gno.land" target="_blank" rel="noreferrer">Get test GNOT at faucet.gno.land</a>}
               {session.mock && <button type="button" className="pb sm" data-tg="faucet" onClick={() => void session.faucet()}>Simulate faucet +10 GNOT</button>}
             </div>
           )}
