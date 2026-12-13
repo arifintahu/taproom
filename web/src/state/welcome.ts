@@ -21,5 +21,8 @@ export function markWelcomed() {
 /** The hosted site defaults to a real chain; only there does practice mode need a way back. */
 export const HOSTED_REAL = !!import.meta.env.VITE_DEFAULT_CHAIN && import.meta.env.VITE_DEFAULT_CHAIN !== 'mock'
 
+/** What the hosted site's default chain is called in the page copy. */
+export const DEFAULT_CHAIN_NAME = import.meta.env.VITE_DEFAULT_CHAIN === 'mainnet' ? 'mainnet' : 'the testnet'
+
 /** Practice mode on the hosted site: the simulated chain behind the welcome sheet's "Practice" choice. */
 export const practiceMode = (mock: boolean) => HOSTED_REAL && mock && !new URLSearchParams(location.search).has('dev')

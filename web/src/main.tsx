@@ -11,10 +11,10 @@ import { SessionProvider } from './state/context'
 import { LocalSaltStore } from './state/salts'
 import { Session } from './state/session'
 
-// The chain comes from `?chain=`, else the build's VITE_DEFAULT_CHAIN ("onyx" on the hosted site), else
+// The chain comes from `?chain=`, else the build's VITE_DEFAULT_CHAIN ("onyx" or "mainnet" on the hosted site), else
 // MockChain seeded with S1 (first visit); `?chain=mock` forces MockChain.
 // `?dev` adds the simulation toolbar on MockChain: `?dev&scn=s8` picks a scenario, `&mode=free` turns guidance off.
-// `?chain=local` plays on a local gnodev chain (see realm/scripts/local-start.sh); `?chain=onyx` on the Onyx testnet with Adena.
+// `?chain=local` plays on a local gnodev chain (see realm/scripts/local-start.sh); `?chain=onyx` on the Onyx testnet and `?chain=mainnet` on Gno.land mainnet, both with Adena.
 const q = new URLSearchParams(location.search)
 const chainName = pickChain(q, import.meta.env.VITE_DEFAULT_CHAIN)
 const scn = q.has('dev') && q.get('scn') && SCENARIO[q.get('scn')!] ? q.get('scn')! : 's1'

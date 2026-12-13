@@ -1,6 +1,6 @@
 // Which chain the app talks to. Default: MockChain. `?chain=local` uses a local gnodev chain
 // (realm/scripts/local-start.sh), signed by a throwaway dev key, or by Adena with `&signer=adena`.
-// `?chain=onyx` uses the public Onyx testnet and always signs with Adena.
+// `?chain=onyx` uses the public Onyx testnet and `?chain=mainnet` Gno.land mainnet (real GNOT); both always sign with Adena.
 
 import './gno/polyfill' // must load before the Gno client modules
 import { GnoChain } from './gno/GnoChain'
@@ -22,10 +22,18 @@ export const ONYX = {
   realmPath: REALM,
 }
 
+export const MAINNET = {
+  rpc: 'https://rpc.gno.land:443',
+  network: 'gnoland-1',
+  networkLabel: 'Gno.land mainnet',
+  realmPath: REALM,
+}
+
 export function chainFromUrl(chain: string, q: URLSearchParams): GnoChain | null {
-  if (chain === 'onyx') {
-    const signer = new AdenaSigner({ chainId: ONYX.network, chainName: ONYX.networkLabel, rpcUrl: ONYX.rpc })
-    return new GnoChain({ ...ONYX, signer })
+  if (chain === 'onyx' || chain === 'mainnet') {
+    const net = chain === 'mainnet' ? MAINNET : ONYX
+    const signer = new AdenaSigner({ chainId: net.network, chainName: net.networkLabel, rpcUrl: net.rpc })
+    return new GnoChain({ ...net, signer })
   }
   if (chain !== 'local') return null
   const signer = q.get('signer') === 'adena'
