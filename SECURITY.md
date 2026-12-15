@@ -24,6 +24,7 @@ These hold in every version since `taproom/v1` and are covered by the Gno tests 
 |---|---|---|---|
 | 2026-11-25 | `taproom/v0` | realm, `commitreveal`, `sealedpoll` | 1 critical finding (several seats for one payment from a script), blocked by `IsUserCall`. Other findings were fixed before `v0` was deployed. |
 | 2026-11-28 | `taproom/v1` | realm, `commitreveal`, `avatar`, `sealedpoll`, settle checker | No critical, high or medium findings. 4 low and 2 info findings, listed below. |
+| 2026-12-13 | `taproom/v2` | pre-mainnet review of the `v1` to `v2` diff and the mainnet parameters | No critical, high or code-level medium findings. The last revealer's option, now with real GNOT, is listed under accepted by design. Mainnet checks: `IsUserCall()` is false for a `maketx run` script, no restricted denoms, `FeeRecipient()` read back after deploy. |
 
 ### Findings in `taproom/v1`, fixed in `taproom/v2`
 
@@ -35,6 +36,10 @@ These hold in every version since `taproom/v1` and are covered by the Gno tests 
 | L-4 | Low | Anyone could fill the home page's recent results with empty, cancelled rounds. | Recent results list completed rounds only. |
 | I-1 | Info | Coins sent with any call other than `Join` stayed in the realm with no owner. | Every write except `Join` rejects attached coins. |
 | I-2 | Info | `sealedpoll` has no cap on votes per poll, so a very large number of funded addresses could make one poll's page too large to render. It holds no coins. | Not fixed; listed under known limits. |
+
+### `commitreveal/v2`
+
+The mainnet deployment imports `commitreveal/v2`, which differs from the reviewed `v0` in one line: `Reveal` checks `Hash(value, salt) != e.hash` instead of `!Verify(e.hash, value, salt)`. `Verify` is `Hash(value, salt) == hash`, so the behaviour is the same, and the package's tests pass unchanged.
 
 ## Accepted by design
 

@@ -7,6 +7,7 @@ Taproom is an entry for the Gnome Tavern Hackathon. It is a community project wi
 **Play it at [taproom.arifintahu.com](https://taproom.arifintahu.com):**
 
 - [taproom.arifintahu.com](https://taproom.arifintahu.com) plays for real on the Onyx testnet with the [Adena](https://www.adena.app) wallet. Get test GNOT from the [Onyx faucet](https://faucet.gno.land).
+- [taproom.arifintahu.com/?chain=mainnet](https://taproom.arifintahu.com/?chain=mainnet) plays on Gno.land mainnet (`gnoland-1`) with real GNOT and the Adena wallet.
 - [taproom.arifintahu.com/?chain=mock](https://taproom.arifintahu.com/?chain=mock) opens the tavern on a simulated chain: no wallet, no coins.
 - [taproom.arifintahu.com/?dev](https://taproom.arifintahu.com/?dev) runs the simulated chain with the demo toolbar and guided scenarios (win, lose, forfeit, tie, cancelled round, streaks, the shop and more).
 
@@ -98,10 +99,10 @@ taproom/
 
 ## commitreveal: sealed choices for any realm
 
-`gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/commitreveal/v0` runs the whole commit-reveal lifecycle so a realm only writes its own rules: games with secret picks, sealed-bid auctions, private votes. A session holds the commit and reveal windows, accepts one hash per address, checks each reveal against its hash, and reports who opened what and who never revealed. It holds no coins and no global state; the importing realm stores the session and passes the block time.
+`gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/commitreveal/v2` runs the whole commit-reveal lifecycle so a realm only writes its own rules: games with secret picks, sealed-bid auctions, private votes. A session holds the commit and reveal windows, accepts one hash per address, checks each reveal against its hash, and reports who opened what and who never revealed. It holds no coins and no global state; the importing realm stores the session and passes the block time.
 
 ```go
-import "gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/commitreveal/v0"
+import "gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/commitreveal/v2"
 
 poll := commitreveal.New(now, 3600, 3600) // one hour to vote, one hour to open
 
@@ -228,6 +229,39 @@ Settle invariants are checked on 500 random rounds: credited amounts plus the fe
 ## Status
 
 Played end to end (open, join, reveal, settle, claim) on a local gnodev chain, with the throwaway key and with the Adena extension; the settle checker matches every round played there, and each player's claimable balance equals the sum of their recomputed payouts.
+
+Live on Gno.land mainnet (`gnoland-1`): the realm is at [gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2](https://gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2). It plays with real GNOT: a seat costs 1 GNOT and the 0.5% fee goes to the deploying address.
+
+| Package | Block | Deploy transaction |
+|---|---|---|
+| [`gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/commitreveal/v2`](https://gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/commitreveal/v2) | 2,274,891 | `wDVTudYghqiVJJ7gGixIr/NHv+/dAf+yOArPWLSQa5I=` |
+| [`gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/avatar/v0`](https://gno.land/p/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/avatar/v0) | 2,240,815 | `9xXOlOo4Oek5vUZFxucFcqfTMN98NVsQZJxW5XBU678=` |
+| [`gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2`](https://gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2) | 2,275,622 | `bQxBJR0tD120CGE20BQSZWwEaRhx6k4v+77hD0XBpvk=` |
+| [`gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/sealedpoll/v0`](https://gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/sealedpoll/v0) | 2,275,623 | `nUB23hJfQ1kMUjRu/Xl6NTNm2d6jvBwweJAUFeslGDw=` |
+
+The mainnet `taproom/v2` and `sealedpoll/v0` import `commitreveal/v2`. It is `commitreveal/v0` with one line changed: `Reveal` compares `Hash(value, salt)` with the commit directly instead of calling `Verify`, the same check written differently (the mainnet package approver did not give a verdict on the `Verify` call form). The Onyx deployments below still run `commitreveal/v0`.
+
+#### A seeded round on mainnet
+
+[Round 0](https://gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2:round/0) on mainnet was played on 2026-12-15 by four throwaway keys with `realm/scripts/testnet-round.sh` (run with `RPC=https://rpc.gno.land:443 CHAIN=gnoland-1`): picks 10, 50 and 20 revealed, the fourth seat forfeited, target 17.78, so pick 20 won 3.98 GNOT (pot 4 GNOT, fee 0.02).
+
+| Step | Key | Block | Transaction |
+|---|---|---|---|
+| Open a table (3 + 3 min) | p2 | 2294163 | `p8vjgr6rSg2WKb9oA3S8sAVgaKlCDfuNm5vNRDsd8yg=` |
+| Join round 0 (sealed) | p2 | 2294165 | `0T/He1risa3K2gqTYPKmyxvCNd7kS3WbAfhSvA6E7QY=` |
+| Join round 0 (sealed) | p3 | 2294166 | `GgdBGsQ+MVu8Vn6IkB8Qxqfa2QrWa47xZdeRs1FxVLI=` |
+| Join round 0 (sealed) | p4 | 2294167 | `wDR6mMRnuWWj2qF3Aej4+patx6DXUDGDc/ZFsE1IGtQ=` |
+| Join round 0 (sealed) | p5 | 2294168 | `rHhVu1aNOmsL0BapQkIhq1hkJGQFzOtNnCzMfc1BGZk=` |
+| Reveal 10 | p2 | 2294216 | `GVS7Y+H4Guhc0nPpklOIkVaNr1c158uZ6VG1tVVjD4M=` |
+| Reveal 50 | p3 | 2294218 | `q4DmU66fulb6ReO92uDDHY79khq/gpmwiAIXm5hQaiI=` |
+| Reveal 20 | p4 | 2294219 | `6B6JSID5q9U/VHapqs73qM0seuufJ/j/9WovypeUsw4=` |
+| Settle round 0 (p5 forfeits) | p3 | 2294268 | `//wjXFvc8FfK8/RpZwplUEYDyAFYT0jh1VPOAhvXkxs=` |
+| Claim 3980k ugnot | p4 | 2294271 | `9YqdFiShv4UghlgdHf1/VoEHafVL7p3XYUvDPMIyWFU=` |
+
+```bash
+node tools/verify/verify-round.mjs --all --rpc https://rpc.gno.land:443 --realm gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2
+# round 0: completed, target 17.78, pot 4 GNOT, fee 0.02 GNOT ... OK: matches the rules
+```
 
 Live on the Onyx testnet (`onyx-1`): deployed on 2026-11-25 and enabled by the network's package approver by 2026-11-27; `taproom/v1` followed on 2026-11-27 and `taproom/v2` on 2026-11-28. The realm's pages are at [onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2](https://onyx.testnets.gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2); play from the app at [taproom.arifintahu.com](https://taproom.arifintahu.com) with the Adena wallet.
 

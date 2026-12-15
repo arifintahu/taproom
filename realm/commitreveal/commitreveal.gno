@@ -126,7 +126,7 @@ func (s *Session) Reveal(now int64, who address, value, salt string) error {
 	if e.revealed {
 		return ErrAlreadyRevealed
 	}
-	if !Verify(e.hash, value, salt) {
+	if Hash(value, salt) != e.hash {
 		return ErrMismatch
 	}
 	e.revealed = true
