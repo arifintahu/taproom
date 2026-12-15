@@ -6,8 +6,8 @@ Taproom is an entry for the Gnome Tavern Hackathon. It is a community project wi
 
 **Play it at [taproom.arifintahu.com](https://taproom.arifintahu.com):**
 
-- [taproom.arifintahu.com](https://taproom.arifintahu.com) plays for real on the Onyx testnet with the [Adena](https://www.adena.app) wallet. Get test GNOT from the [Onyx faucet](https://faucet.gno.land).
-- [taproom.arifintahu.com/?chain=mainnet](https://taproom.arifintahu.com/?chain=mainnet) plays on Gno.land mainnet (`gnoland-1`) with real GNOT and the Adena wallet.
+- [taproom.arifintahu.com](https://taproom.arifintahu.com) plays on Gno.land mainnet (`gnoland-1`) with real GNOT and the [Adena](https://www.adena.app) wallet.
+- [taproom.arifintahu.com/?chain=onyx](https://taproom.arifintahu.com/?chain=onyx) plays on the Onyx testnet with Adena. Get test GNOT from the [Onyx faucet](https://faucet.gno.land).
 - [taproom.arifintahu.com/?chain=mock](https://taproom.arifintahu.com/?chain=mock) opens the tavern on a simulated chain: no wallet, no coins.
 - [taproom.arifintahu.com/?dev](https://taproom.arifintahu.com/?dev) runs the simulated chain with the demo toolbar and guided scenarios (win, lose, forfeit, tie, cancelled round, streaks, the shop and more).
 
@@ -191,7 +191,7 @@ pnpm dev                  # http://localhost:5173, runs on MockChain
 - `?chain=onyx` plays on the Onyx testnet with the Adena wallet. Get test GNOT from the [Onyx faucet](https://faucet.gno.land).
 - `?chain=mainnet` plays on Gno.land mainnet (`gnoland-1`) with the Adena wallet. Stakes there are real GNOT, and the app says so in a banner and on the welcome sheet.
 
-Deploying the web app: `vercel.json` at the repo root builds `web/` with pnpm and serves `web/dist`, so a Vercel project connected to this GitHub repo needs no other settings; it pins pnpm 9.15.9 because the lockfile lives in `web/`, where Vercel cannot detect its version. The live site, [taproom.arifintahu.com](https://taproom.arifintahu.com), deploys from `main` this way. Commits that change nothing under `web/` (or `vercel.json`) skip the build. The build sets `VITE_DEFAULT_CHAIN=onyx`, so the deployed site plays on Onyx unless the URL names another chain (`?chain=mock`, or `?dev` for the demo toolbar); a local `pnpm dev` stays on MockChain.
+Deploying the web app: `vercel.json` at the repo root builds `web/` with pnpm and serves `web/dist`, so a Vercel project connected to this GitHub repo needs no other settings; it pins pnpm 9.15.9 because the lockfile lives in `web/`, where Vercel cannot detect its version. The live site, [taproom.arifintahu.com](https://taproom.arifintahu.com), deploys from `main` this way. Commits that change nothing under `web/` (or `vercel.json`) skip the build. The build sets `VITE_DEFAULT_CHAIN=mainnet`, so the deployed site plays on Gno.land mainnet with real GNOT unless the URL names another chain (`?chain=onyx` for the testnet, `?chain=mock`, or `?dev` for the demo toolbar); a local `pnpm dev` stays on MockChain.
 
 Local chain:
 
