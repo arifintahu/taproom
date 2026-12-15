@@ -2,7 +2,7 @@
 
 What the Taproom realm does, call by call. The code is the source of truth (`realm/taproom/`); this page is a reading guide for reviewers and for anyone writing a client. Rules that move money are also covered by the Gno tests in the same folder.
 
-Every package path is versioned. The live realm is `gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2` on the Onyx testnet; `v0` and `v1` stay live with their old rounds. Changes to a deployed package ship under a new version path ([SECURITY.md](../SECURITY.md) lists what each version fixed).
+Every package path is versioned. The live realm is `gno.land/r/g1vxsg6ht4nklaud70yaszcgkhc9ttancr9nlzzq/taproom/v2` on Gno.land mainnet and on the Onyx testnet (mainnet imports `commitreveal/v2`, Onyx `commitreveal/v0`); `v0` and `v1` stay live on Onyx with their old rounds. Changes to a deployed package ship under a new version path ([SECURITY.md](../SECURITY.md) lists what each version fixed).
 
 ## Constants
 
@@ -100,6 +100,6 @@ Points never affect outcomes and cannot be transferred. They are paid at `Settle
 
 | Package | What it offers |
 |---|---|
-| `commitreveal/v0` | `New(now, commitSecs, revealSecs) *Session` with `Commit`, `Reveal`, `Phase`, `Has`, `Count`, `IsRevealed`, `Value`, `Players`, `Revealed`, `Unrevealed`, plus `Hash` and `Verify`. No coins and no global state; the importing realm stores the session |
+| `commitreveal/v2` | `New(now, commitSecs, revealSecs) *Session` with `Commit`, `Reveal`, `Phase`, `Has`, `Count`, `IsRevealed`, `Value`, `Players`, `Revealed`, `Unrevealed`, plus `Hash` and `Verify`. No coins and no global state; the importing realm stores the session |
 | `avatar/v0` | `Render(addr, equipped [4]int)` (SVG), `DataURI` (base64 image), `Combo` (the address-derived base look) and `ValidItem` |
 | `sealedpoll/v0` (a realm) | `NewPoll`, `Vote`, `Open`, `PollCount`, `Tally`, `Render`: sealed polls on `commitreveal`, with no coins |
